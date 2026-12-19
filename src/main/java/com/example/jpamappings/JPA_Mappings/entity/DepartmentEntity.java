@@ -7,7 +7,6 @@ import lombok.*;
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
-@Data
 @ToString
 @Builder
 @Table(name = "department")
@@ -18,4 +17,8 @@ public class DepartmentEntity {
 
     @Column(nullable = false, length = 100)
     private String title;
+
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "dept_manager")
+    private EmployeeEntity manager;
 }

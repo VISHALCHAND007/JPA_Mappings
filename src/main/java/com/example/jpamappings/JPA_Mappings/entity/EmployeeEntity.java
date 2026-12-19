@@ -19,4 +19,7 @@ public class EmployeeEntity {
 
     @Column(nullable = false, length = 50)
     private String name;
+
+    @OneToOne(mappedBy = "manager")
+    private DepartmentEntity department;
 }
