@@ -22,4 +22,8 @@ public class EmployeeEntity {
 
     @OneToOne(mappedBy = "manager")
     private DepartmentEntity department;
+
+    @ManyToOne
+    @JoinColumn(name = "worker_dept_id")
+    private DepartmentEntity workerOfDepartment;
 }
